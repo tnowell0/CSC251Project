@@ -8,7 +8,11 @@ public class Project_tkeyah_nowell {
         Scanner inputFile = new Scanner(System.in); 
         ArrayList<Policy> policies = new ArrayList<>();
 
+        int smokerCount = 0;
+        int nonSmokerCount = 0;
+
         while (inputFile.hasNext()) {
+
             int policyNumber = inputFile.nextInt();
             String providerName = inputFile.next();
             String firstName = inputFile.next();
@@ -24,14 +28,25 @@ public class Project_tkeyah_nowell {
             );
 
             policies.add(p);
+
+            
+            if (smokingStatus.equalsIgnoreCase("smoker")) {
+                smokerCount++;
+            } else if (smokingStatus.equalsIgnoreCase("non-smoker")) {
+                nonSmokerCount++;
+            }
         }
 
         inputFile.close();
 
+        
         for (Policy p : policies) {
             System.out.println(p);
             System.out.println();
         }
+
+        
+        System.out.println("Number of Smokers: " + smokerCount);
+        System.out.println("Number of Non-Smokers: " + nonSmokerCount);
     }
 }
-
