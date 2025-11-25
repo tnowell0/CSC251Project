@@ -1,5 +1,8 @@
 public class Policy {
 
+   
+    private static int policyCount = 0;
+   
     private int policyNumber;
     private String providerName;
     private PolicyHolder holder; 
@@ -9,7 +12,15 @@ public class Policy {
         this.policyNumber = policyNumber;
         this.providerName = providerName;
         this.holder = holder;
+        
+        policyCount++;
     }
+    
+    
+    public static int getPolicyCount() {
+        return policyCount;
+    }
+    
 
     // Getters
     public int getPolicyNumber() { return policyNumber; }
