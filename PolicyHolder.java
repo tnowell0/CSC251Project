@@ -41,5 +41,21 @@ public class PolicyHolder {
             return 0.0;
         }
         return (weight * 703) / (height * height);
+        
+        
+    @Override
+    public String toString() {
+        return String.format(
+            "Policyholder's First Name: %s%n" +
+            "Policyholder's Last Name: %s%n" +
+            "Policyholder's Age: %d%n" +
+            "Policyholder's Smoking Status: %s%n" +
+            "Policyholder's Height: %.1f inches%n" +
+            "Policyholder's Weight: %.1f pounds%n" +
+            "Policyholder's BMI: %.2f",
+            firstName, lastName, age, smokingStatus, height, weight, getBMI()
+        );
+        
+       
     }
 }
